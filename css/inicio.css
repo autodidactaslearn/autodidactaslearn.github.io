@@ -1,5 +1,5 @@
 /* Portada */
-.portada{background:var(--sol);--nina:clamp(56px,7.600vw,108px);padding-block:calc(var(--nina)*2.350) clamp(36px,6vh,84px);overflow:clip;display:flex;flex-direction:column;gap:clamp(24px,4.5vh,60px);min-height:calc(100svh - 68px);justify-content:flex-end}
+.portada{background:var(--sol);--nina:clamp(56px,7.600vw,108px);padding-block:calc(var(--nina)*1.900) clamp(36px,6vh,84px);overflow:clip;display:flex;flex-direction:column;gap:clamp(24px,4.5vh,60px);min-height:min(100svh - 68px,700px);justify-content:center}
 .palabra{position:relative;width:min(1320px,100% - 40px);margin-inline:auto;display:flex;justify-content:center;visibility:hidden}
 .palabra.lista{visibility:visible}
 .titular{position:static}.lema{margin:clamp(12px,1vw,16px) 20px 0;text-align:center;font:600 clamp(1.3rem,3.1vw,2.9rem)/1.1 var(--titulo)}
