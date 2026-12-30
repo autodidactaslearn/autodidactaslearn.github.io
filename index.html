@@ -21,7 +21,7 @@
   <a class="marca" href="index.html" aria-label="Autodidactas, inicio">autodidactas</a>
   <nav aria-label="Principal">
     <a class="opc" href="#metodo">El método</a>
-    <a class="opc" href="#caja">La caja</a>
+    <a class="opc" href="#productos">Productos</a>
     <a class="opc" href="#resultados">Resultados</a>
     <a class="opc" href="#quienes">Quiénes somos</a>
     <a class="boton chico" href="concurso.html">Concurso</a>
@@ -36,14 +36,14 @@
     <div>
       <p>Canciones, tableros para encajar y hojas para repasar. Las niñas y los niños de 0 a 7 años aprenden solos, a su ritmo y jugando.</p>
       <div class="acciones">
-        <a class="boton" href="#caja">Abrir la caja de las vocales</a>
+        <a class="boton" href="#productos">Ver los productos</a>
         <a class="boton claro" href="concurso.html">Participar en el concurso</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="metodo" id="metodo" data-guia="Primero cantamos, luego encajamos y al final repasamos." data-sigue="#caja|Abrir la caja">
+<section class="metodo" id="metodo" data-guia="Primero cantamos, luego encajamos y al final repasamos." data-sigue="#productos|Ver los productos">
   <div class="ancho">
     <div class="intro">
       <h2>Tres pasos, siempre en forma de juego</h2>
@@ -75,34 +75,24 @@
   </div>
 </section>
 
-<section class="caja-seccion" id="caja" data-guia="¡Toca la caja! Adentro hay cinco tableros." data-sigue="#silabas|Juntar letras">
-  <div class="ancho">
-    <div class="intro centro">
-      <h2>La caja de las vocales</h2>
-      <p>Cinco tableros, su canción y sus hojas para repasar. Ábrela y pruébala aquí mismo.</p>
-    </div>
-    <div class="escena" id="escena">
-      <div class="tableros" id="tableros"></div>
-      <button class="caja" id="cajaBoton" aria-expanded="false" aria-controls="tableros">
-        <span class="caja-fondo"></span><span class="caja-tapa"></span>
-        <span class="caja-frente"><span class="caja-letras"><i>a</i><i>e</i><i>i</i><i>o</i><i>u</i></span><span class="caja-rotulo" id="cajaRotulo">Toca para abrir</span></span>
-      </button>
-    </div>
-    <div class="mesa" id="mesa" hidden></div>
-  </div>
-</section>
-
-<section class="silabas" id="silabas" data-guia="La mano empieza con ma. ¿Con qué empieza el sapo?" data-sigue="#edades|¿Para qué edad es?">
+<section class="productos" id="productos" data-guia="Hay tableros de vocales, de consonantes y de números." data-sigue="vocales.html|Ver las vocales">
   <div class="ancho">
     <div class="intro">
-      <h2>De la mano sale «ma»</h2>
-      <p>Las consonantes no se memorizan: se descubren en palabras que ya conocen. Elige una letra y mira qué sílaba guarda.</p>
+      <h2>Tres productos, un mismo camino</h2>
+      <p>Empiecen por las vocales, sigan con las consonantes y sumen los números cuando quieran. En cada uno se puede probar el juego.</p>
     </div>
-    <div class="familias" id="familias" role="group" aria-label="Familias de consonantes"></div>
-    <div class="silaba-juego">
-      <div class="silaba-carta" id="silabaCarta" aria-live="polite"></div>
-      <figure class="silaba-tablero"><img id="familiaFoto" src="assets/img/tablero-arquitos.webp" width="900" height="664" loading="lazy" alt="Tablero real de la familia de los arquitos"><figcaption id="familiaLetra"></figcaption></figure>
-    </div>
+    <a class="prod" href="vocales.html" style="--fp:#F9CFE0">
+      <span class="prod-foto"><img style="--k:-1" src="assets/img/tablero-e.webp" width="900" height="660" loading="lazy" alt=""><img style="--k:1" src="assets/img/tablero-o.webp" width="900" height="660" loading="lazy" alt=""><img style="--k:0" src="assets/img/tablero-a.webp" width="900" height="660" loading="lazy" alt="Tableros de las vocales"></span>
+      <div class="prod-texto"><h3>Tableros de las vocales</h3><p>Cada vocal tiene su fiesta, su canción y su risa. Es el primer paso para leer.</p><p class="trae">5 tableros en su caja, 16 piezas cada uno, y hojas para repasar</p><span class="boton">Conocer las vocales</span></div>
+    </a>
+    <a class="prod" href="consonantes.html" style="--fp:#FFC52E">
+      <span class="prod-foto"><img style="--k:-1" src="assets/img/tablero-palitos.webp" width="900" height="664" loading="lazy" alt=""><img style="--k:1" src="assets/img/tablero-especiales.webp" width="900" height="664" loading="lazy" alt=""><img style="--k:0" src="assets/img/tablero-arquitos.webp" width="900" height="664" loading="lazy" alt="Tableros de las consonantes"></span>
+      <div class="prod-texto"><h3>Tableros de las consonantes</h3><p>Arquitos, palitos, barriguitas, gusanitos y dos familias especiales. De la mano sale «ma», y de ahí salen las palabras.</p><p class="trae">5 tableros, 10 piezas cada uno, y hojas para repasar</p><span class="boton">Conocer las consonantes</span></div>
+    </a>
+    <a class="prod" href="numeros.html" style="--fp:#8FD2F2">
+      <span class="prod-foto"><img class="una" src="assets/img/tablero-numeros.webp" width="505" height="322" loading="lazy" alt="Tablero de los números"></span>
+      <div class="prod-texto"><h3>Tablero de los números</h3><p>Cada número vive junto a su cantidad, en un orden que crece de abajo hacia arriba. Para entender cuánto es, antes de sumar.</p><p class="trae">1 tablero del 1 al 9, con bolitas y dos ceros sueltos</p><span class="boton">Conocer los números</span></div>
+    </a>
   </div>
 </section>
 
@@ -164,7 +154,7 @@
       <a class="boton" href="concurso.html">Ver el concurso</a>
     </div>
     <div class="invita-caja">
-      <h2>¿Quieres la caja en tu casa o tu escuela?</h2>
+      <h2>¿Quieres los tableros en tu casa o tu escuela?</h2>
       <p>Buscamos familias, colegios, empresas y autoridades que quieran llevar los tableros a más niños.</p>
       <a class="boton claro" data-contacto href="https://www.youtube.com/@autodidactas2168">Conversemos</a>
     </div>
@@ -176,7 +166,7 @@
   <div class="ancho">
     <span class="marca">autodidactas</span>
     <p>Súper lectores y súper numéricos en la primera infancia.<br>Arequipa, Perú.</p>
-    <p><a href="concurso.html">Concurso</a><a href="bases.html">Bases</a><a href="terminos.html">Términos y autorización</a><a href="https://www.youtube.com/@autodidactas2168" target="_blank" rel="noopener">YouTube</a><button class="enlace" data-guia-alternar>Ocultar a la guía</button></p>
+    <p><a href="vocales.html">Vocales</a><a href="consonantes.html">Consonantes</a><a href="numeros.html">Números</a><a href="concurso.html">Concurso</a><a href="bases.html">Bases</a><a href="terminos.html">Términos y autorización</a><a href="https://www.youtube.com/@autodidactas2168" target="_blank" rel="noopener">YouTube</a><button class="enlace" data-guia-alternar>Ocultar a la guía</button></p>
   </div>
 </footer>
 
@@ -184,8 +174,9 @@
 
 <script src="js/config.js"></script>
 <script src="js/arte.js"></script>
+<script src="js/fiesta.js"></script>
 <script src="js/guia.js"></script>
-<script src="js/caja.js"></script>
 <script src="js/inicio.js"></script>
+<script src="js/visor.js"></script>
 </body>
 </html>

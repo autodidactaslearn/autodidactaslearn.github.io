@@ -40,8 +40,76 @@
       <div class="t-risa">${hueco('j' + v + ' grande', jota(v), 'gg')}</div>${cols}</div></div>`;
   };
 
+  /* Arrastrar o tocar piezas hasta su lugar. Lo usan los tableros de vocales y el de números. */
+  function juego(el, alTerminar) {
+    let sel = null;
+    const huecos = [...el.querySelectorAll('.hueco-j[data-k]')], fichas = [...el.querySelectorAll('.ficha-j')];
+    const marca = f => { fichas.forEach(x => x.classList.toggle('elegida', x === f)); sel = f; };
+    const poner = (f, h) => {
+      // "a" grande y "a" chica son piezas distintas, como en el tablero real
+      if (h.dataset.k !== f.dataset.k || h.classList.contains('lleno')) { f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal'); Sonido.nota(0, .12); marca(null); return false; }
+      h.innerHTML = h.querySelector('.sombra').innerHTML; h.classList.add('lleno', 'recien'); h.disabled = true;
+      f.classList.add('puesta'); f.disabled = true; marca(null);
+      const n = fichas.filter(x => x.disabled).length; Sonido.nota(n);
+      if (n === fichas.length) { el.querySelector('[data-otra]').hidden = false; alTerminar(); }
+      return true;
+    };
+    huecos.forEach(h => h.addEventListener('click', () => { if (sel) poner(sel, h); }));
+    fichas.forEach(f => {
+      let x0, y0, mov = false, suelto = false;
+      f.addEventListener('pointerdown', e => { if (f.disabled || e.button) return; x0 = e.clientX; y0 = e.clientY; mov = false; f.setPointerCapture(e.pointerId); });
+      f.addEventListener('pointermove', e => {
+        if (!f.hasPointerCapture(e.pointerId)) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!mov && Math.hypot(dx, dy) < 6) return;
+        mov = true; f.classList.add('en-mano'); f.style.translate = `${dx}px ${dy}px`;
+      });
+      const soltar = e => {
+        if (!mov) return; suelto = true; setTimeout(() => { suelto = false; }, 0);
+        const r = f.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        f.classList.remove('en-mano'); f.style.translate = ''; mov = false;
+        if (e.type === 'pointercancel') return;
+        const cerca = huecos.map(h => { const q = h.getBoundingClientRect(); return [h, Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy), Math.max(q.width, q.height)]; })
+          .filter(([h, d, t]) => !h.classList.contains('lleno') && d < Math.max(46, t * .75)).sort((a, b) => a[1] - b[1]);
+        if (cerca.length) poner(f, (cerca.find(c => c[0].dataset.k === f.dataset.k) || cerca[0])[0]);
+      };
+      f.addEventListener('pointerup', soltar); f.addEventListener('pointercancel', soltar);
+      f.addEventListener('click', () => { if (!suelto && !f.disabled) marca(sel === f ? null : f); });
+    });
+  }
+
+  const fin = (t) => { confeti(); Sonido.escala(); Guia.di(t); };
+  /* Seguir con el dedo los trazos T dentro del svg de el */
+  function trazar(el, T) {
+    const svg = el.querySelector('svg'), tinta = [...el.querySelectorAll('.tinta')], punta = el.querySelector('.punta');
+    const largo = tinta.map(p => p.getTotalLength()); let k = 0, s = 0, dibuja = false, demo = 0;
+    const pone = () => {
+      tinta.forEach((p, i) => { const a = i < k ? largo[i] : i === k ? s : 0; p.style.strokeDasharray = `${a} 9999`; p.style.visibility = a > .5 ? 'visible' : 'hidden'; });
+      const p = k < T.length && tinta[k].getPointAtLength(s); punta.style.display = p ? '' : 'none'; if (p) { punta.setAttribute('cx', p.x); punta.setAttribute('cy', p.y); }
+    };
+    const sigue = () => { s = 0; k++; Sonido.nota(k * 2); pone(); if (k === T.length) { dibuja = false; fin('¡Muy bien hecho! ¡Felicitaciones!'); } };
+    const pt = e => { const m = svg.getScreenCTM().inverse(); return new DOMPoint(e.clientX, e.clientY).matrixTransform(m); };
+    const cerca = q => {
+      if (k >= T.length) return; let mejor = -1;
+      for (let a = s; a <= Math.min(largo[k], s + 34); a += 2) { const p = tinta[k].getPointAtLength(a); if (Math.hypot(p.x - q.x, p.y - q.y) < 20) mejor = a; }
+      if (mejor >= s) { s = mejor; if (s >= largo[k] - 5) { s = largo[k]; sigue(); } else pone(); }
+    };
+    svg.addEventListener('pointerdown', e => { cancelAnimationFrame(demo); if (k >= T.length) { k = 0; s = 0; } const q = pt(e); let toca = false; for (let a = 0; a <= s + 2 && !toca; a += 4) { const p = tinta[k].getPointAtLength(Math.min(a, s)); toca = Math.hypot(p.x - q.x, p.y - q.y) < 30; } if (toca) { dibuja = true; svg.setPointerCapture(e.pointerId); cerca(q); } });
+    svg.addEventListener('pointermove', e => { if (dibuja) (e.getCoalescedEvents?.() || [e]).forEach(c => cerca(pt(c))); });
+    ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => { dibuja = false; }));
+    const cero = () => { cancelAnimationFrame(demo); k = 0; s = 0; pone(); };
+    el.querySelector('[data-borra]').onclick = cero;
+    el.querySelector('[data-mira]').onclick = () => {
+      cero(); let ant = performance.now();
+      const f = t => { if (!svg.isConnected) return; s += (t - ant) * .13; ant = t; if (s >= largo[k]) { s = 0; k++; } if (k < T.length) { pone(); demo = requestAnimationFrame(f); } else { pone(); demo = setTimeout(cero, 900); } };
+      demo = requestAnimationFrame(f);
+    };
+    pone();
+  }
+
   const $ = s => document.querySelector(s);
   const escena = $('#escena'), caja = $('#cajaBoton'), mesa = $('#mesa'), zona = $('#tableros');
+  window.Caja = { pz, COL, juego, trazar, fin };
   if (!escena) return;
   const audio = new Audio(); audio.preload = 'none';
   let v = 'a', paso = 'canta', abierta = false;
@@ -83,8 +151,6 @@
     if (b) { paso = b.dataset.paso; audio.pause(); pintar(); mesa.querySelector(`[data-paso="${paso}"]`).focus({ preventScroll: true }); }
   });
 
-  const fin = (t) => { confeti(); Sonido.escala(); Guia.di(t); };
-
   /* Paso 1 */
   function canta(el) {
     const d = V[v];
@@ -120,41 +186,8 @@
       <div class="bandeja"><h3>Pon cada pieza en su lugar</h3><p>Arrástrala, o tócala y luego toca su espacio.</p>
       <div class="fichas">${mezcla.map(([k, h]) => `<button class="ficha-j ${k.includes('grande') ? 'g' : ''}" data-k="${k}" aria-label="Pieza ${k}">${h}</button>`).join('')}</div>
       <button class="boton claro chico" data-otra hidden>Jugar otra vez</button></div></div>`;
-    let sel = null;
-    const huecos = [...el.querySelectorAll('.hueco-j[data-k]')], fichas = [...el.querySelectorAll('.ficha-j')];
-    const marca = f => { fichas.forEach(x => x.classList.toggle('elegida', x === f)); sel = f; };
-    const poner = (f, h) => {
-      // "a" grande y "a" chica son piezas distintas, como en el tablero real
-      if (h.dataset.k !== f.dataset.k || h.classList.contains('lleno')) { f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal'); Sonido.nota(0, .12); marca(null); return false; }
-      h.innerHTML = h.querySelector('.sombra').innerHTML; h.classList.add('lleno', 'recien'); h.disabled = true;
-      f.classList.add('puesta'); f.disabled = true; marca(null);
-      const n = fichas.filter(x => x.disabled).length; Sonido.nota(n);
-      if (n === fichas.length) { el.querySelector('[data-otra]').hidden = false; fin('¡Muy bien hecho! Todas las piezas en su sitio.'); }
-      return true;
-    };
     el.querySelector('[data-otra]').onclick = () => encaja(el);
-    huecos.forEach(h => h.addEventListener('click', () => { if (sel) poner(sel, h); }));
-    fichas.forEach(f => {
-      let x0, y0, mov = false, suelto = false;
-      f.addEventListener('pointerdown', e => { if (f.disabled || e.button) return; x0 = e.clientX; y0 = e.clientY; mov = false; f.setPointerCapture(e.pointerId); });
-      f.addEventListener('pointermove', e => {
-        if (!f.hasPointerCapture(e.pointerId)) return;
-        const dx = e.clientX - x0, dy = e.clientY - y0;
-        if (!mov && Math.hypot(dx, dy) < 6) return;
-        mov = true; f.classList.add('en-mano'); f.style.translate = `${dx}px ${dy}px`;
-      });
-      const soltar = e => {
-        if (!mov) return; suelto = true; setTimeout(() => { suelto = false; }, 0);
-        const r = f.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        f.classList.remove('en-mano'); f.style.translate = ''; mov = false;
-        if (e.type === 'pointercancel') return;
-        const cerca = huecos.map(h => { const q = h.getBoundingClientRect(); return [h, Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy), Math.max(q.width, q.height)]; })
-          .filter(([h, d, t]) => !h.classList.contains('lleno') && d < Math.max(46, t * .75)).sort((a, b) => a[1] - b[1]);
-        if (cerca.length) poner(f, (cerca.find(c => c[0].dataset.k === f.dataset.k) || cerca[0])[0]);
-      };
-      f.addEventListener('pointerup', soltar); f.addEventListener('pointercancel', soltar);
-      f.addEventListener('click', () => { if (!suelto && !f.disabled) marca(sel === f ? null : f); });
-    });
+    juego(el, () => fin('¡Muy bien hecho! Todas las piezas en su sitio.'));
   }
 
   /* Paso 3 */
@@ -168,31 +201,7 @@
       <path class="reng" d="M20 94h160M20 202h160"/>${T.map(d => `<path class="guion" d="${d}"/>`).join('')}${T.map(d => `<path class="tinta" d="${d}"/>`).join('')}<circle class="punta" r="9"/></svg></div>
       <div class="repasa-lado"><div class="repasa-pista">${Arte.metafora(v)}</div><h3>${V[v].pista}</h3><p>Pon el dedo en el punto rosado y sigue el camino.</p>
       <div class="acciones"><button class="boton claro chico" data-mira>Mira cómo se hace</button><button class="boton claro chico" data-borra>Empezar de nuevo</button></div></div></div>`;
-    const svg = el.querySelector('svg'), tinta = [...el.querySelectorAll('.tinta')], punta = el.querySelector('.punta');
-    const largo = tinta.map(p => p.getTotalLength()); let k = 0, s = 0, dibuja = false, demo = 0;
-    const pone = () => {
-      tinta.forEach((p, i) => { const a = i < k ? largo[i] : i === k ? s : 0; p.style.strokeDasharray = `${a} 9999`; p.style.visibility = a > .5 ? 'visible' : 'hidden'; });
-      const p = k < T.length && tinta[k].getPointAtLength(s); punta.style.display = p ? '' : 'none'; if (p) { punta.setAttribute('cx', p.x); punta.setAttribute('cy', p.y); }
-    };
-    const sigue = () => { s = 0; k++; Sonido.nota(k * 2); pone(); if (k === T.length) { dibuja = false; fin('¡Muy bien hecho! ¡Felicitaciones!'); } };
-    const pt = e => { const m = svg.getScreenCTM().inverse(); return new DOMPoint(e.clientX, e.clientY).matrixTransform(m); };
-    const cerca = q => {
-      if (k >= T.length) return; let mejor = -1;
-      for (let a = s; a <= Math.min(largo[k], s + 34); a += 2) { const p = tinta[k].getPointAtLength(a); if (Math.hypot(p.x - q.x, p.y - q.y) < 20) mejor = a; }
-      if (mejor >= s) { s = mejor; if (s >= largo[k] - 5) { s = largo[k]; sigue(); } else pone(); }
-    };
-    svg.addEventListener('pointerdown', e => { cancelAnimationFrame(demo); if (k >= T.length) { k = 0; s = 0; } const q = pt(e); let toca = false; for (let a = 0; a <= s + 2 && !toca; a += 4) { const p = tinta[k].getPointAtLength(Math.min(a, s)); toca = Math.hypot(p.x - q.x, p.y - q.y) < 30; } if (toca) { dibuja = true; svg.setPointerCapture(e.pointerId); cerca(q); } });
-    svg.addEventListener('pointermove', e => { if (dibuja) (e.getCoalescedEvents?.() || [e]).forEach(c => cerca(pt(c))); });
-    ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => { dibuja = false; }));
-    const cero = () => { cancelAnimationFrame(demo); k = 0; s = 0; pone(); };
-    el.querySelector('[data-borra]').onclick = cero;
-    el.querySelector('[data-mira]').onclick = () => {
-      cero(); let ant = performance.now();
-      const f = t => { if (!svg.isConnected) return; s += (t - ant) * .13; ant = t; if (s >= largo[k]) { s = 0; k++; } if (k < T.length) { pone(); demo = requestAnimationFrame(f); } else { pone(); demo = setTimeout(cero, 900); } };
-      demo = requestAnimationFrame(f);
-    };
-    pone();
+    trazar(el, T);
   }
 
-  window.Caja = { pz, COL };
 })();

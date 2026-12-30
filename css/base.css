@@ -112,3 +112,4 @@ section{padding-block:clamp(64px,9vw,120px)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+.acciones{display:flex;flex-wrap:wrap;gap:16px}
