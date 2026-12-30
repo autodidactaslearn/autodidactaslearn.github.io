@@ -23,13 +23,16 @@
   };
   let mod = '1A';
   const nombreMod = k => `${CAT[k[1]].n}, nivel ${k[0]}`;
+  // Las filas se dibujan una vez; la ficha aparece debajo de la categoría elegida.
   const matriz = () => {
-    $('#matriz').innerHTML = Object.entries(CAT).map(([c, d]) => `<div class="cat cat-${c}"><h3>${I[d.i]}<span>${d.n}<small>${d.l}</small></span></h3><div class="niveles">${NIV.map((n, i) => `<button data-m="${i + 1}${c}" aria-pressed="${mod === i + 1 + c}"><b>${i + 1}</b>${n}</button>`).join('')}</div></div>`).join('');
+    if (!$('#matriz').children.length)
+    $('#matriz').innerHTML = Object.entries(CAT).map(([c, d]) => `<div class="cat cat-${c}"><h3>${I[d.i]}<span>${d.n}<small>${d.l}</small></span></h3><div class="niveles">${NIV.map((n, i) => `<button data-m="${i + 1}${c}" aria-pressed="false"><b>${i + 1}</b>${n}</button>`).join('')}</div></div><div class="lugar cat-${c}" data-c="${c}" aria-live="polite"></div>`).join('');
+    document.querySelectorAll('#matriz [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mod));
     const n = +mod[0], c = mod[1], s = CAN[n - 1], pdf = PDF[n === 1 ? 0 : n === 3 ? 2 : 1];
-    $('#moduloFicha').className = `modulo-ficha cat-${c}`;
-    $('#moduloFicha').innerHTML = `<div><p>Módulo ${mod}. ${NIV[n - 1]}</p><h3>${CAT[c].m[n - 1]}</h3><p>${CAT[c].v} Entre 1 y 3 minutos.</p></div><div class="acciones"><a class="boton claro chico" download href="assets/audio/${s[0]}-ligera.mp3">${I.baja}Canción, ${pesa(s[3])}</a><a class="boton claro chico" download href="assets/pdf/${pdf[0]}.pdf">${I.baja}Cuadernillo, ${pesa(pdf[3])}</a><a class="boton chico" href="#participar">${I.sube}Subir mi video</a></div>`;
+    document.querySelectorAll('#matriz .lugar').forEach(l => { if (l.dataset.c !== c) l.innerHTML = ''; });
+    $(`#matriz .lugar[data-c="${c}"]`).innerHTML = `<div class="modulo-ficha"><div><p>Módulo ${mod}. ${NIV[n - 1]}</p><h3>${CAT[c].m[n - 1]}</h3><p>${CAT[c].v} Entre 1 y 3 minutos.</p></div><div class="acciones"><a class="boton claro chico" download href="assets/audio/${s[0]}-ligera.mp3">${I.baja}Canción, ${pesa(s[3])}</a><a class="boton claro chico" download href="assets/pdf/${pdf[0]}.pdf">${I.baja}Cuadernillo, ${pesa(pdf[3])}</a><a class="boton chico" href="#participar">${I.sube}Subir mi video</a></div></div>`;
   };
-  $('#matriz').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; mod = b.dataset.m; Sonido.nota(+mod[0] * 2); matriz(); $(`#matriz [data-m="${mod}"]`).focus({ preventScroll: true }); const s = $('#modulo'); if (s) s.value = mod; };
+  $('#matriz').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; mod = b.dataset.m; Sonido.nota(+mod[0] * 2); const y = b.getBoundingClientRect().top; matriz(); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); const s = $('#modulo'); if (s) s.value = mod; };
   matriz();
 
   /* Avatares */

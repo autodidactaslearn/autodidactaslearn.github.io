@@ -35,8 +35,11 @@
 .niveles button{border:0;border-radius:18px;background:var(--kl);padding:14px 10px 16px;cursor:pointer;font-weight:800;transition:transform .2s var(--salta),background .2s;color:var(--tinta)}
 .niveles b{display:block;font:700 2.600rem/1 var(--titulo);color:var(--k)}.niveles button:hover{transform:translateY(-4px)}
 .niveles [aria-pressed=true]{background:var(--k);color:#fff}.niveles [aria-pressed=true] b{color:#fff}
-.modulo-ficha{margin-top:28px;background:#fff;border-radius:var(--r);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.matriz{overflow-anchor:none}
+.modulo-ficha{margin:0 0 30px;animation:ficha .3s ease-out;background:#fff;border-radius:var(--r);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .modulo-ficha p{margin:0}.modulo-ficha p:first-child{color:var(--k);font-weight:800}.modulo-ficha h3{font-size:clamp(1.500rem,3vw,2.100rem);margin:4px 0 8px}
+@keyframes ficha{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.modulo-ficha{animation:none}}
 .modulo-ficha .claro{background:var(--menta)}
 
 .aviso{background:#FFF0C2;border-radius:16px;padding:16px 20px;margin-bottom:22px}
