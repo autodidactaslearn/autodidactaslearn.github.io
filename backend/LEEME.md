@@ -21,6 +21,7 @@ Si cambias `Code.gs`: guarda y entra a Implementar > Administrar implementacione
 
 - Hoja **Logros**: abre el video desde su enlace y elige oro, plata o bronce. El niño verá su medalla y podrá descargar su diploma.
 - Hoja **Participantes**: revisa la foto (columna oculta) y escribe `si` en la última columna para que aparezca en el mural. Sin ese `si`, no se publica.
+- Hoja **Donaciones** (se crea sola con la primera): cada fila es una persona o institución que quiere ayudar. Escríbele a su correo con los datos del depósito y cambia `por responder` por `respondido`.
 - Para retirar a alguien: borra su fila en ambas hojas y su video en Drive.
 
 La cuenta gratuita de Google trae 15 GB. Un video de 3 minutos grabado desde la web pesa unos 14 MB; uno de la cámara puede pesar 200 MB o más.

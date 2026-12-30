@@ -5,9 +5,11 @@
  */
 var MAX_VIDEO = 300 * 1024 * 1024, PARTE = 1024 * 1024, POR_PAGINA = 24, MAX_ENVIOS = 40;
 // Límites contra robots, contados en las últimas 24 horas. Al llegar a uno, el celular guarda el video y lo intenta más tarde.
-var FICHAS_DIA = 150, VIDEOS_NINO_DIA = 12, BYTES_DIA = 2 * 1024 * 1024 * 1024, RESERVA_DRIVE = 1024 * 1024 * 1024;
+var FICHAS_DIA = 150, VIDEOS_NINO_DIA = 12, DONACIONES_DIA = 60, BYTES_DIA = 2 * 1024 * 1024 * 1024, RESERVA_DRIVE = 1024 * 1024 * 1024;
 var H_NINOS = ['id', 'clave', 'codigo', 'nombre', 'apellido', 'edad', 'avatar', 'foto', 'tutor1', 'tutor2', 'unico responsable', 'version terminos', 'fecha', 'mostrar en mural (si/no)'];
 var H_LOGROS = ['envio', 'clave', 'id nino', 'nombre', 'modulo', 'video', 'recibido', 'tamano', 'estado', 'medalla (oro/plata/bronce)', 'fecha', 'sesion', 'tipo'];
+
+var H_DONA = ['clave', 'fecha', 'tipo', 'nombre', 'institucion', 'correo', 'monto', 'moneda', 'mensaje', 'estado'];
 
 /** Ejecutar una sola vez. Crea la hoja y la carpeta. */
 function configurar() {
@@ -33,7 +35,7 @@ function doGet(e) {
 function doPost(e) {
   return responder(function () {
     var d = JSON.parse(e.postData.contents);
-    var f = { registrar: registrar, entrar: entrar, perfil: perfil, iniciar: iniciar, estado: estado, parte: parte };
+    var f = { registrar: registrar, entrar: entrar, perfil: perfil, iniciar: iniciar, estado: estado, parte: parte, donar: donar };
     if (!Object.prototype.hasOwnProperty.call(f, d.accion)) throw fallo('Acción desconocida');
     return f[d.accion](d);
   });
@@ -155,6 +157,26 @@ function parte(d) {
   if (i !== Number(b.l[6])) return { recibido: Number(b.l[6]) };
   if (!bytes.length || i + bytes.length > t || (bytes.length !== PARTE && i + bytes.length !== t)) throw fallo('Parte no válida.');
   return anota(b, sube(b, 'bytes ' + i + '-' + (i + bytes.length - 1) + '/' + t, bytes));
+}
+
+/** Alguien quiere donar o patrocinar. Solo se anota: el equipo le escribe con los datos del depósito. Nunca se piden datos bancarios. */
+function donar(d) {
+  claveValida(d.clave); revisaPausa();
+  // Un texto que empieza con = + - @ se podría leer como fórmula en la hoja
+  var texto = function (t, max) { return String(t || '').replace(/\s+/g, ' ').trim().replace(/^[=+\-@'\s]+/, '').slice(0, max); };
+  var tipo = d.tipo === 'patrocinio' ? 'patrocinio' : 'donación', nombre = nombreValido(d.nombre, 80), inst = tipo === 'patrocinio' ? texto(d.institucion, 120) : '';
+  if (tipo === 'patrocinio' && !inst) throw fallo('Escribe el nombre de la empresa o institución.');
+  var correo = String(d.correo || '').trim(); if (correo.length > 120 || !/^[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(correo)) throw fallo('Revisa el correo electrónico.');
+  var monto = Math.round(Number(d.monto) * 100) / 100; if (!(monto >= 1 && monto <= 1000000)) throw fallo('Revisa el monto.');
+  if (d.moneda !== 'PEN' && d.moneda !== 'USD') throw fallo('Elige soles o dólares.');
+  return conCandado(function () {
+    var h = hoja('Donaciones');
+    if (!h) { h = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA')).insertSheet('Donaciones'); h.appendRow(H_DONA); h.setFrozenRows(1); h.hideColumns(1); }
+    var v = filas('Donaciones'); if (v.some(function (f) { return f[0] === d.clave; })) return {}; // reintento tras un corte
+    if (v.filter(function (f) { return reciente(f[1]); }).length >= DONACIONES_DIA) throw espera('Hoy recibimos muchos mensajes. Escríbenos por correo, por favor.');
+    h.appendRow([d.clave, new Date(), tipo, nombre, inst, correo, monto, d.moneda === 'PEN' ? 'soles' : 'dólares', texto(d.mensaje, 500), 'por responder']);
+    return {};
+  });
 }
 
 /** Solo salen niños con una medalla y con "si" en la columna del mural. Nunca se envía el apellido completo. */

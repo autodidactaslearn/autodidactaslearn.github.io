@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donación y patrocinio | Autodidactas</title>
+<meta name="description" content="Ayuda a que más niñas y niños aprendan a leer cantando y jugando. Haz una donación o patrocina los tableros y las olimpiadas.">
+<meta name="theme-color" content="#F9CFE0">
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/donar.css">
+</head>
+<body class="donar">
+<a class="saltar" href="#formulario">Ir al formulario</a>
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="Autodidactas, inicio">autodidactas</a>
+  <nav aria-label="Principal"><a class="opc" href="index.html#productos">Productos</a><a class="opc" href="index.html#quienes">Quiénes somos</a><a class="boton chico" href="concurso.html">Concurso</a></nav>
+</header>
+<main class="ancho">
+  <div class="porque">
+    <h1>Donación y patrocinio</h1>
+    <p class="grande">Hay niñas y niños que podrían aprender a leer cantando. Tu ayuda acerca los tableros, las canciones y las olimpiadas a más de ellos.</p>
+    <div class="nina-don" aria-hidden="true"></div>
+    <h2>Cómo funciona</h2>
+    <ol><li>Dinos cuánto quieres aportar y déjanos tu correo.</li><li>Te enviaremos un mensaje con la información para el depósito.</li><li>Haces el depósito cuando tú decidas.</li></ol>
+    <p class="seguro">Aquí no se paga nada y nunca te pediremos claves ni datos de tu tarjeta. Nuestro mensaje llega solo desde <b>autodidactas.official@gmail.com</b>.</p>
+  </div>
+  <form id="formulario" novalidate>
+    <fieldset class="tipo"><legend>¿Cómo quieres ayudar?</legend>
+      <label><input type="radio" name="tipo" value="donacion" checked><span><b>Donación</b>Una persona o familia que aporta</span></label>
+      <label><input type="radio" name="tipo" value="patrocinio"><span><b>Patrocinio</b>Una empresa o institución que apoya</span></label></fieldset>
+    <label class="campo">Nombre y apellido<input name="nombre" type="text" autocomplete="name" maxlength="80"></label>
+    <label class="campo" id="campoInst" hidden>Empresa o institución<input name="institucion" type="text" autocomplete="organization" maxlength="120"></label>
+    <label class="campo">Correo electrónico<input name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+    <div class="dinero"><label class="campo">Monto a aportar<input name="monto" type="text" inputmode="decimal" autocomplete="off" maxlength="12"></label>
+      <fieldset class="moneda"><legend>Moneda</legend><label><input type="radio" name="moneda" value="PEN" checked><span>Soles (S/)</span></label><label><input type="radio" name="moneda" value="USD"><span>Dólares (US$)</span></label></fieldset></div>
+    <label class="campo">Mensaje, si quieres<textarea name="mensaje" rows="3" maxlength="500"></textarea></label>
+    <p class="error" role="alert"></p>
+    <button class="boton">Quiero ayudar</button>
+    <p class="nota">Usaremos tus datos solo para responderte.</p>
+  </form>
+</main>
+<footer class="pie"><div class="ancho"><span class="marca">autodidactas</span><p>Súper lectores y súper numéricos en la primera infancia.<br>Arequipa, Perú.</p><p><a href="index.html">Inicio</a><a href="index.html#productos">Productos</a><a href="concurso.html">Concurso</a></p></div></footer>
+<script src="js/config.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/fiesta.js"></script>
+<script src="js/donar.js"></script>
+</body>
+</html>
