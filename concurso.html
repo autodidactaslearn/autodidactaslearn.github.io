@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis Olimpiadas de Conciencia Fonológica y Sentido Numérico 2027 | Autodidactas</title>
+<meta name="description" content="Concurso gratuito para niñas y niños de 0 a 7 años. Descarga las canciones, juega en casa y manda tu video. Abierto todo el año 2027.">
+<meta name="theme-color" content="#F7A23B">
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/concurso.css">
+</head>
+<body class="concurso">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="Autodidactas, inicio">autodidactas</a>
+  <nav aria-label="Principal">
+    <a class="opc" href="#materiales">Descargas</a>
+    <a class="opc" href="#modulos">Niveles</a>
+    <a class="opc" href="#premios">Premios</a>
+    <a class="opc" href="#mural">Mural</a>
+    <a class="boton chico" href="#participar">Subir mi video</a>
+  </nav>
+</header>
+<main id="contenido">
+<section class="cartel portada">
+  <div class="ancho cartel-fila">
+    <div>
+      <h1>Mis Olimpiadas Internacionales de Conciencia Fonológica y Sentido Numérico</h1>
+      <p class="lema">Ser mejor, y no ser el mejor</p>
+      <p>Para niñas y niños de 0 a 7 años. Gratis, virtual y abierto todo el 2027. Aquí todos ganan y todos pueden volver a intentarlo.</p>
+      <div class="acciones"><a class="boton" href="#materiales">Descargar materiales</a><a class="boton claro" href="#participar">Subir mi video</a></div>
+      <p class="organiza">Organiza el Instituto de Investigación, Innovación y Desarrollo de las Ciencias de la Educación (INEDU) de la Universidad Nacional de San Agustín de Arequipa.</p>
+    </div>
+    <div class="podio" aria-hidden="true"><div class="podio-nina"></div><span class="medallon oro">1</span><i class="p-2"></i><i class="p-1"></i><i class="p-3"></i></div>
+  </div>
+</section>
+
+<section class="tres" data-guia="Son tres pasos: descarga, juega y manda tu video." data-sigue="#materiales|Descargar">
+  <ol class="ancho">
+    <li><b>1</b><h2>Descarga</h2><p>Las canciones y los cuadernillos. Hay versión ligera para internet lento.</p></li>
+    <li><b>2</b><h2>Juega</h2><p>Escucha y canta, encaja las piezas y repasa las letras en familia.</p></li>
+    <li><b>3</b><h2>Manda tu video</h2><p>De 1 a 3 minutos, grabado con el celular. No necesitas correo.</p></li>
+  </ol>
+</section>
+
+<section class="materiales" id="materiales" data-guia="Si tu internet es lento, elige la versión ligera." data-sigue="#modulos|Ver los niveles">
+  <div class="ancho">
+    <div class="intro"><h2>Descarga todo una sola vez</h2><p>Después puedes jugar sin internet. Al lado de cada archivo dice cuánto pesa.</p></div>
+    <a class="bases" href="assets/pdf/bases-olimpiadas-2027.pdf" download>
+      <span><strong>Guía del participante</strong>Las bases de las olimpiadas, en 2 páginas</span><span class="boton chico">Descargar PDF</span></a>
+    <p class="bases-web">¿Prefieres no descargar? <a href="bases.html">Lee las bases aquí</a>.</p>
+    <div class="mat-fila">
+      <div><h3>Canciones</h3><ul class="archivos" id="canciones"></ul></div>
+      <div><h3>Cuadernillos para imprimir</h3><ul class="archivos" id="cuadernillos"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="modulos" id="modulos" data-guia="Empieza por donde más te guste. ¡No hay orden obligatorio!" data-sigue="#participar|Participar">
+  <div class="ancho">
+    <div class="intro"><h2>Elige tu categoría y tu nivel</h2><p>Son 12 módulos. Se sugiere ir del 1 al 4, pero cada niño empieza donde se sienta más a gusto.</p></div>
+    <div class="matriz" id="matriz"></div>
+    <div class="modulo-ficha" id="moduloFicha" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="participar" id="participar" data-guia="Pide a tu familia que te ayude con esta parte.">
+  <div class="ancho">
+    <div class="intro"><h2>Sube tu video</h2><p>Solo pedimos nombre y apellido. Si se va el internet, tu video queda guardado en el celular y se envía cuando vuelva.</p></div>
+    <p class="aviso" id="avisoPrueba" hidden><strong>Todavía no recibimos videos.</strong> Puedes probar el formulario, pero lo que llenes se queda solo en este dispositivo y no participa en el concurso.</p>
+    <div id="panel" class="panel"><noscript>Para subir tu video activa JavaScript en tu navegador.</noscript></div>
+  </div>
+</section>
+
+<section class="premios" id="premios" data-guia="Puedes repetir un nivel para ganar una medalla mejor." data-sigue="#mural|Ver el mural">
+  <div class="ancho">
+    <h2>Bronce, plata, oro y vuelta a jugar</h2>
+    <div class="medallas"><span class="medallon bronce">Bronce</span><span class="medallon plata">Plata</span><span class="medallon oro">Oro</span></div>
+    <ol class="ruta"><li>Subes tu video</li><li>Los docentes lo califican</li><li>Recibes tu resultado</li><li>Descargas tu medalla</li><li>Apareces en la galería de honor</li></ol>
+    <figure class="diploma"><canvas id="diploma" width="1600" height="1130" role="img" aria-label="Ejemplo del diploma con medalla de oro"></canvas><figcaption>Así se verá tu diploma.</figcaption></figure>
+    <div class="especiales">
+      <article><h3>Excelencia Súper Lectora</h3><p>Para quienes leen 140 palabras por minuto o más, con fluidez, ritmo y precisión.</p></article>
+      <article><h3>Excelencia Autodidacta</h3><p>La llave para seguir aprendiendo ciencias, matemática, programación y literatura por cuenta propia.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="mural" id="mural" data-guia="Aquí va tu foto. O un osito, si prefieres." data-sigue="#participar|Quiero estar aquí">
+  <div class="ancho">
+    <div class="intro centro"><h2>Galería de honor</h2><p>Cada nivel tiene su propia aura. Se muestra solo el nombre y la inicial del apellido.</p></div>
+    <div class="auras" id="auras"></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por nivel" hidden></div>
+    <div class="muro" id="muro" aria-live="polite"></div>
+    <p class="centro"><button class="boton claro" id="masMural" hidden>Ver más</button></p>
+  </div>
+</section>
+</main>
+<footer class="pie"><div class="ancho"><span class="marca">autodidactas</span><p>Mis Olimpiadas Internacionales de Conciencia Fonológica y Sentido Numérico, 2027.</p><p><a href="index.html">El método</a><a href="bases.html">Bases</a><a href="terminos.html">Términos y autorización</a><a data-contacto href="https://www.youtube.com/@autodidactas2168">Contacto</a><button class="enlace" data-guia-alternar>Ocultar a la guía</button></p></div></footer>
+<script src="js/config.js"></script><script src="js/arte.js"></script><script src="js/guia.js"></script><script src="js/envios.js"></script><script src="js/concurso.js"></script>
+</body></html>

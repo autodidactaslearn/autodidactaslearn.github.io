@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodidactas: aprender a leer cantando y jugando</title>
+<meta name="description" content="Canciones, tableros para encajar y hojas para repasar, para que niñas y niños de 0 a 7 años aprendan a leer jugando. Creado por docentes de la UNSA, Arequipa, Perú.">
+<meta name="theme-color" content="#FFC52E">
+<meta property="og:title" content="Autodidactas: aprender a leer cantando y jugando">
+<meta property="og:description" content="Canta, encaja y repasa. Un método lúdico creado por docentes de la UNSA para la primera infancia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+</head>
+<body class="inicio">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="Autodidactas, inicio">autodidactas</a>
+  <nav aria-label="Principal">
+    <a class="opc" href="#metodo">El método</a>
+    <a class="opc" href="#caja">La caja</a>
+    <a class="opc" href="#resultados">Resultados</a>
+    <a class="opc" href="#quienes">Quiénes somos</a>
+    <a class="boton chico" href="concurso.html">Concurso</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<section class="portada" id="inicio">
+  <div class="palabra" role="img" aria-label="Autodidactas"></div>
+  <div class="portada-texto">
+    <h1>Aprender a leer empieza cantando</h1>
+    <div>
+      <p>Canciones, tableros para encajar y hojas para repasar. Las niñas y los niños de 0 a 7 años aprenden solos, a su ritmo y jugando.</p>
+      <div class="acciones">
+        <a class="boton" href="#caja">Abrir la caja de las vocales</a>
+        <a class="boton claro" href="concurso.html">Participar en el concurso</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metodo" id="metodo" data-guia="Primero cantamos, luego encajamos y al final repasamos." data-sigue="#caja|Abrir la caja">
+  <div class="ancho">
+    <div class="intro">
+      <h2>Tres pasos, siempre en forma de juego</h2>
+      <p>Cada letra se canta, se toca y se traza. Nadie tiene que explicarla: las piezas se corrigen solas y la canción da las pistas.</p>
+    </div>
+    <ol class="pasos">
+      <li class="paso p1">
+        <div class="paso-arte"><div class="disco"><span></span></div><i class="n1"></i><i class="n2"></i><i class="n3"></i></div>
+        <h3><b>1</b> Canta para estar feliz</h3>
+        <p>La letra <em>i</em> es un palito con su puntito, la <em>o</em> es un aro. La canción le pone a cada letra un sonido y una imagen.</p>
+        <q>Lo que escuché, lo olvidé.</q>
+        <button class="ver" data-video="iUDzT0LS1SI" data-titulo="Paso 1: Escucha y canta la risa de las vocales">Ver el paso 1</button>
+      </li>
+      <li class="paso p2">
+        <div class="paso-arte"><span class="hueco">e</span><span class="ficha">e</span></div>
+        <h3><b>2</b> Encaja para divertirte</h3>
+        <p>Con la canción de fondo, cada pieza busca su lugar en el tablero. Si no entra, se prueba otra vez.</p>
+        <q>Lo que vi, lo comprendí.</q>
+        <button class="ver" data-video="SBiYqQMw_-I" data-titulo="Paso 2: Encajar la i">Ver el paso 2</button>
+      </li>
+      <li class="paso p3">
+        <div class="paso-arte"><svg viewBox="0 0 220 130" aria-hidden="true"><path class="punteado" d="M24 72c18-44 48-44 52 0s34 44 52 0 34-44 52 0"/><path class="trazo" d="M24 72c18-44 48-44 52 0s34 44 52 0 34-44 52 0"/></svg></div>
+        <h3><b>3</b> Repasa para crear</h3>
+        <p>El dedo o el lápiz sigue los puntos con ritmo, hasta que la mano recuerda la letra y puede escribir sola.</p>
+        <q>Lo que hice, lo aprendí.</q>
+        <button class="ver" data-video="uUMYYB6Ofz8" data-titulo="Paso 3: Repasando la i">Ver el paso 3</button>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="caja-seccion" id="caja" data-guia="¡Toca la caja! Adentro hay cinco tableros." data-sigue="#silabas|Juntar letras">
+  <div class="ancho">
+    <div class="intro centro">
+      <h2>La caja de las vocales</h2>
+      <p>Cinco tableros, su canción y sus hojas para repasar. Ábrela y pruébala aquí mismo.</p>
+    </div>
+    <div class="escena" id="escena">
+      <div class="tableros" id="tableros"></div>
+      <button class="caja" id="cajaBoton" aria-expanded="false" aria-controls="tableros">
+        <span class="caja-fondo"></span><span class="caja-tapa"></span>
+        <span class="caja-frente"><span class="caja-letras"><i>a</i><i>e</i><i>i</i><i>o</i><i>u</i></span><span class="caja-rotulo" id="cajaRotulo">Toca para abrir</span></span>
+      </button>
+    </div>
+    <div class="mesa" id="mesa" hidden></div>
+  </div>
+</section>
+
+<section class="silabas" id="silabas" data-guia="La mano empieza con ma. ¿Con qué empieza el sapo?" data-sigue="#edades|¿Para qué edad es?">
+  <div class="ancho">
+    <div class="intro">
+      <h2>De la mano sale «ma»</h2>
+      <p>Las consonantes no se memorizan: se descubren en palabras que ya conocen. Elige una letra y mira qué sílaba guarda.</p>
+    </div>
+    <div class="familias" id="familias" role="group" aria-label="Familias de consonantes"></div>
+    <div class="silaba-juego">
+      <div class="silaba-carta" id="silabaCarta" aria-live="polite"></div>
+      <figure class="silaba-tablero"><img id="familiaFoto" src="assets/img/tablero-arquitos.webp" width="900" height="664" loading="lazy" alt="Tablero real de la familia de los arquitos"><figcaption id="familiaLetra"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="edades" id="edades" data-guia="Nunca es muy temprano para cantar." data-sigue="#resultados|Ver resultados">
+  <div class="ancho">
+    <h2>Un mismo juego que crece con ellos</h2>
+    <div class="edades-fila">
+      <article><strong>0 a 2</strong><h3>Estimulación</h3><p>Escuchan y cantan. El oído se acostumbra a los sonidos que después van a leer.</p></article>
+      <article><strong>3 a 5</strong><h3>Desarrollo</h3><p>Cantan, encajan y repasan. Aquí nacen las primeras sílabas y las primeras palabras.</p></article>
+      <article><strong>6 y 7</strong><h3>Rehabilitación</h3><p>Para quienes ya van al colegio y todavía no leen con soltura. Vuelven a la base, sin presión.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="resultados" id="resultados" data-guia="Estos son niños de verdad. ¡Mira cómo leen!" data-sigue="#quienes|¿Quién lo creó?">
+  <div class="ancho">
+    <div class="intro">
+      <h2>Lo que hemos visto en más de 30 años</h2>
+      <p>El material se probó con cerca de 6 mil niñas y niños de todo el Perú, gracias a una red de profesores voluntarios.</p>
+    </div>
+    <div class="videos">
+      <button class="video grande" data-video="2ZD_YVPuL8g" data-titulo="Niña de 3 años lee"><img src="assets/img/video-lee.webp" width="480" height="268" loading="lazy" alt=""><span>Niña de 3 años lee por encima del estándar internacional para 7 años</span></button>
+      <button class="video" data-video="CCvzEODncSY" data-titulo="Niña de 3 años hace estimaciones matemáticas"><img src="assets/img/video-estima.webp" width="480" height="268" loading="lazy" alt=""><span>Niña de 3 años hace estimaciones que se esperan a los 8 o 9</span></button>
+      <button class="video sin-foto" data-video="isjb7TGGLKg" data-titulo="Niña de 3 meses canta las vocales"><span>Niña de 3 meses canta las vocales</span></button>
+    </div>
+    <p class="nota-pie">Casos registrados en video por el proyecto. Cada niño avanza a su propio ritmo.</p>
+  </div>
+</section>
+
+<section class="quienes" id="quienes" data-guia="Lo hicieron profesores de Arequipa." data-sigue="concurso.html|Ir al concurso">
+  <div class="ancho">
+    <figure class="foto-docentes"><img src="assets/img/docentes-unsa.webp" width="1400" height="936" loading="lazy" alt="Tres docentes de la UNSA muestran los tableros de letras y números junto a una mesa con más tableros"><figcaption>Presentación de los tableros en la UNSA, Arequipa, 2021.</figcaption></figure>
+    <div class="quienes-texto">
+      <h2>Hecho por maestros, en Arequipa</h2>
+      <p>El Dr. Ali Gómez, docente de la Facultad de Ciencias de la Educación de la Universidad Nacional de San Agustín, empezó este proyecto en 1990 con un grupo de colegas que buscaba una salida al bajo rendimiento escolar.</p>
+      <blockquote><p>Cantar, encajar y repasar son actividades intuitivas, lúdicas, y no requieren enseñanza.</p><cite>Ali Gómez, en el diario Correo</cite></blockquote>
+    </div>
+    <div class="prensa">
+      <a class="recorte" href="assets/img/diario-correo.webp" target="_blank" rel="noopener"><img src="assets/img/diario-correo.webp" width="763" height="808" loading="lazy" alt="Página del diario Correo: Profesor de la UNSA crea método de aprendizaje"></a>
+      <div>
+        <h3>En la prensa</h3>
+        <p><a href="assets/img/diario-correo.webp" target="_blank" rel="noopener">«Profesor de la UNSA crea método de aprendizaje»</a><br>Diario Correo, Arequipa, 14 de diciembre de 2021</p>
+        <p><a href="https://www.unsa.edu.pe/docentes-de-la-unsa-desarrollaron-un-nuevo-modelo-ludico-para-mejorar-el-rendimiento-lector-de-los-ninos/" target="_blank" rel="noopener">«Docentes de la UNSA desarrollaron un nuevo modelo lúdico»</a><br>Universidad Nacional de San Agustín, diciembre de 2021</p>
+      </div>
+      <div>
+        <h3>La ciencia detrás</h3>
+        <p>El método trabaja la conciencia fonológica, es decir, reconocer los sonidos que forman las palabras. Se apoya en las investigaciones del neurocientífico Stanislas Dehaene:</p>
+        <p class="libros"><cite>El cerebro lector</cite>, <cite>Aprender a leer</cite>, <cite>¿Cómo aprendemos?</cite> y <cite>El cerebro matemático</cite>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invita" id="invita" data-guia="¿Cantamos juntos en las olimpiadas?" data-sigue="concurso.html|Ir al concurso">
+  <div class="ancho invita-fila">
+    <div class="invita-olimpiadas">
+      <h2>Ahora, a las olimpiadas</h2>
+      <p>Descarga las canciones, juega en casa y manda tu video. Es gratis y dura todo el año.</p>
+      <a class="boton" href="concurso.html">Ver el concurso</a>
+    </div>
+    <div class="invita-caja">
+      <h2>¿Quieres la caja en tu casa o tu escuela?</h2>
+      <p>Buscamos familias, colegios, empresas y autoridades que quieran llevar los tableros a más niños.</p>
+      <a class="boton claro" data-contacto href="https://www.youtube.com/@autodidactas2168">Conversemos</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <span class="marca">autodidactas</span>
+    <p>Súper lectores y súper numéricos en la primera infancia.<br>Arequipa, Perú.</p>
+    <p><a href="concurso.html">Concurso</a><a href="bases.html">Bases</a><a href="terminos.html">Términos y autorización</a><a href="https://www.youtube.com/@autodidactas2168" target="_blank" rel="noopener">YouTube</a><button class="enlace" data-guia-alternar>Ocultar a la guía</button></p>
+  </div>
+</footer>
+
+<dialog class="visor" id="visor"><div class="visor-marco"></div><div class="visor-pie"><span></span><button class="boton chico" data-cerrar>Cerrar</button></div></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/caja.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

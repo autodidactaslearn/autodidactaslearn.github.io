@@ -1,0 +1,13 @@
+.doc{--barra:var(--sol)}
+.doc main{width:min(820px,100% - 40px);margin:0 auto;padding:clamp(36px,6vw,72px) 0 100px}
+.doc h1{font-size:clamp(2.1rem,5vw,3.300rem);margin-bottom:.5em}.doc h2{font-size:1.600rem;margin:1.7em 0 .5em}.doc h2 b{color:var(--magenta);margin-right:.3em}
+.doc li{margin-bottom:.4em}.doc table{border-collapse:collapse;width:100%}.doc td,.doc th{text-align:left;padding:10px 12px;border-bottom:2px solid #EAE6F4;vertical-align:top}.doc th{font-family:var(--titulo);font-weight:600}
+.faja{height:16px;background:linear-gradient(90deg,#D92F3A 0 14.300%,#F7A23B 0 28.600%,#FFC52E 0 42.900%,#2E9E4B 0 57.200%,#45B0E6 0 71.500%,#5A3DA8 0 85.800%,#CF2F86 0)}
+.solo-papel{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12pt;line-height:1.48}.barra,.pie,.saltar,.no-papel,.guia{display:none!important}.solo-papel{display:block}
+  .doc main{width:auto;padding:11mm 17mm 0}.doc h1{font-size:30pt;margin:0 0 4mm}.doc h2{font-size:16pt;margin:6mm 0 2mm;break-after:avoid}.doc p,.doc ul{margin:0 0 2mm}.doc li{margin-bottom:.8mm}
+  .doc td,.doc th{padding:1.500mm 2.500mm}.salto{break-before:page;padding-top:13mm}.doc h2,.doc table,.doc ul{break-inside:avoid}
+}
